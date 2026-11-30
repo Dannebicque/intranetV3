@@ -2,7 +2,7 @@
 // @file /Users/davidannebicque/Sites/intranetV3/assets/js/app.js
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 30/11/2026 11:27
+// @lastUpdate 30/11/2026 16:45
 import '@fortawesome/fontawesome-pro/scss/fontawesome.scss'
 import '@fortawesome/fontawesome-pro/scss/brands.scss'
 import '@fortawesome/fontawesome-pro/scss/solid.scss'
@@ -100,6 +100,27 @@ window.addEventListener('load', () => { // le dom est chargé
       menuDarkTheme.innerHTML = '<i class="fas fa-adjust"></i> Dark Mode On'
     }
   }
+
+    const menuNoelTheme = document.getElementById('noelMode')
+    if (menuNoelTheme !== null) {
+        const updateNoelLabel = () => {
+            if (document.documentElement.classList.contains('noel-disabled')) {
+                menuNoelTheme.innerHTML = '<i class="fas fa-snowflake"></i> Thème Noël On'
+            } else {
+                menuNoelTheme.innerHTML = '<i class="fas fa-snowflake"></i> Thème Noël Off'
+            }
+        }
+
+        updateNoelLabel()
+
+        menuNoelTheme.addEventListener('click', (e) => {
+            e.preventDefault()
+            document.documentElement.classList.toggle('noel-disabled')
+            const isDisabled = document.documentElement.classList.contains('noel-disabled')
+            localStorage.setItem('themeNoel', isDisabled ? 'off' : 'on')
+            updateNoelLabel()
+        })
+    }
 
   document.querySelectorAll('.changeAnneeUniversitaire').forEach((elem) => {
     elem.addEventListener('click', (e) => {

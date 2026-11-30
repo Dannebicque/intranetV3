@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    {% set _christmas_flag %}{% block christmas_enabled %}1{% endblock %}{% endset %}
+    {% set is_christmas_period = 'now'|date('md') >= '1130' or 'now'|date('md') <= '0105' %}
+    {% set christmas_enabled = is_christmas_period and (_christmas_flag|trim == '1') %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Intranet des IUT de Troyes et Reims Châlons Charleville. Gestion de la
@@ -17,6 +20,14 @@
     {% block stylesheets %}
         {{ encore_entry_link_tags('app') }}
     {% endblock %}
+    {% if christmas_enabled %}
+        {{ encore_entry_link_tags('noel') }}
+        <script>
+            if (localStorage.getItem('themeNoel') === 'off') {
+                document.documentElement.classList.add('noel-disabled');
+            }
+        </script>
+    {% endif %}
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="57x57" href="{{ asset('apple-icon-57x57.png') }}">
@@ -49,7 +60,7 @@
     </noscript>
 </head>
 
-<body class="{{ settings('CODE_IUT') }} {% block body %}{% endblock %}"
+<body class="{{ settings('CODE_IUT') }}{% if christmas_enabled %} theme-noel{% endif %} {% block body %}{% endblock %}"
         {% block body_complement %}{% endblock %}
       data-toasts="{{ app.flashes('toast')|json_encode|e('html_attr') }}"
         {{ stimulus_controller('global') }}
@@ -264,6 +275,10 @@
                                     class="fas fa-cogs"></i> {{ 'parametres'|trans }}
                         </a>
                         <a class="dropdown-item" href="#" id="darkMode"><i class="fas fa-adjust"></i> Dark Mode On</a>
+                        {% if christmas_enabled %}
+                            <a class="dropdown-item" href="#" id="noelMode"><i class="fas fa-snowflake"></i> Thème Noël
+                                Off</a>
+                        {% endif %}
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="{{ path('security_logout') }}"><i
                                     class="fas fa-sign-out-alt"></i>

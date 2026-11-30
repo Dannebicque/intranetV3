@@ -1,8 +1,8 @@
-// Copyright (c) 2024. | David Annebicque | IUT de Troyes  - All Rights Reserved
+// Copyright (c) 2026. | David Annebicque | IUT de Troyes  - All Rights Reserved
 // @file /Users/davidannebicque/Sites/intranetV3/webpack.config.js
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 21/04/2024 10:07
+// @lastUpdate 30/11/2026 16:45
 
 const Encore = require('@symfony/webpack-encore')
 const path = require('path')
@@ -37,6 +37,7 @@ Encore
   .addEntry('print', './assets/print.js')
 
   .addEntry('app', './assets/app.js')
+    .addStyleEntry('noel', './assets/css/noel.scss')
   .addEntry('borne', './assets/js/pages/borne.js')
   .addEntry('tinyMce', './assets/js/tinyMce.js')
   .addEntry('applications', './assets/js/pages/applications.js')
