@@ -1,0 +1,242 @@
+// Copyright (c) 2026. | David Annebicque | IUT de Troyes  - All Rights Reserved
+// @file /Users/davidannebicque/Sites/intranetV3/assets/css/noel.scss
+// @author davidannebicque
+// @project intranetV3
+// @lastUpdate 30/11/2026 16:46
+
+html:not(.noel-disabled) body.theme-noel {
+  --noel-pine: #164e33;
+  --noel-pine-dark: #0e3321;
+  --noel-red: #b4232c;
+  --noel-gold: #d4a437;
+  --noel-gold-soft: rgba(212, 164, 55, 0.28);
+
+  &.dark-theme {
+    --noel-pine: #103825;
+    --noel-pine-dark: #092216;
+    --noel-gold: #e5b94c;
+    --noel-gold-soft: rgba(229, 185, 76, 0.32);
+  }
+
+  // ----------------------------
+  // Neige discrète (CSS pur)
+  // ----------------------------
+  &::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.55;
+    background-image: radial-gradient(2.5px 2.5px at 20px 30px, rgba(255, 255, 255, 0.95) 50%, rgba(148, 163, 184, 0.35) 95%, transparent 100%),
+    radial-gradient(2px 2px at 90px 140px, rgba(255, 255, 255, 0.9) 50%, rgba(147, 197, 253, 0.4) 95%, transparent 100%),
+    radial-gradient(3px 3px at 170px 70px, rgba(255, 255, 255, 0.85) 50%, rgba(148, 163, 184, 0.3) 95%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 240px 190px, rgba(255, 255, 255, 0.9) 50%, rgba(147, 197, 253, 0.35) 95%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 130px 230px, rgba(255, 255, 255, 0.9) 50%, rgba(148, 163, 184, 0.35) 95%, transparent 100%);
+    background-size: 280px 280px;
+    animation: noel-snowfall 22s linear infinite;
+  }
+
+  &.dark-theme::after {
+    opacity: 0.42;
+  }
+
+  &.min-h-fullscreen::after {
+    opacity: 0.72;
+  }
+
+  // ----------------------------
+  // Sidebar sapin & or
+  // ----------------------------
+  .sidebar {
+    background: linear-gradient(180deg, var(--noel-pine) 0%, var(--noel-pine-dark) 100%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 84px;
+      pointer-events: none;
+      opacity: 0.14;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: 100% 84px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpolygon points='50,8 22,46 78,46' fill='%23ffffff'/%3E%3Cpolygon points='50,26 14,68 86,68' fill='%23ffffff'/%3E%3Crect x='44' y='68' width='12' height='16' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='6' r='3' fill='%23e5b94c'/%3E%3C/svg%3E");
+    }
+
+    .sidebar-header {
+      position: relative;
+      border-bottom: 2px solid var(--noel-gold);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13 C8 11 5 7 7 4 C10 5 12 8 12 12 Z' fill='%23164e33'/%3E%3Cpath d='M12 13 C16 11 19 7 17 4 C14 5 12 8 12 12 Z' fill='%231e6b46'/%3E%3Ccircle cx='12' cy='13' r='2.3' fill='%23b4232c'/%3E%3Ccircle cx='9.6' cy='14.8' r='2' fill='%23d62839'/%3E%3Ccircle cx='14.4' cy='14.8' r='2' fill='%23b4232c'/%3E%3C/svg%3E");
+      }
+    }
+
+    .menu-item.active > .menu-link,
+    .menu-item:hover > .menu-link {
+      background-color: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 3px 0 0 var(--noel-gold);
+    }
+
+    .menu-item.active > .menu-link i {
+      color: var(--noel-gold);
+    }
+  }
+
+  // ----------------------------
+  // Topbar & fine guirlande
+  // ----------------------------
+  .topbar {
+    border-bottom: 2px solid var(--noel-gold);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 10px;
+      pointer-events: none;
+      z-index: 994;
+      background-repeat: repeat-x;
+      background-size: 96px 10px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='10' viewBox='0 0 96 10'%3E%3Cpath d='M0,1 Q24,5 48,1 T96,1' fill='none' stroke='%2394a3b8' stroke-width='0.9' opacity='0.55'/%3E%3Ccircle cx='12' cy='4' r='2.3' fill='%23b4232c'/%3E%3Ccircle cx='36' cy='4' r='2.3' fill='%23d4a437'/%3E%3Ccircle cx='60' cy='4' r='2.3' fill='%23164e33'/%3E%3Ccircle cx='84' cy='4' r='2.3' fill='%23f59e0b'/%3E%3C/svg%3E");
+      animation: noel-twinkle 4s ease-in-out infinite;
+    }
+  }
+
+  // ----------------------------
+  // En-tête, cartes et footer
+  // ----------------------------
+  .main-container > .header {
+    border-bottom: 1px solid var(--noel-gold-soft);
+  }
+
+  #header-title::after {
+    content: " ❄";
+    font-size: 0.72em;
+    color: var(--noel-gold);
+    opacity: 0.9;
+    margin-left: 0.2rem;
+    vertical-align: middle;
+  }
+
+  .card {
+    border-top: 2px solid var(--noel-gold-soft);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--noel-gold-soft);
+  }
+
+  // ----------------------------
+  // Preloader festif
+  // ----------------------------
+  .preloader .spinner-dots {
+    .dot1 {
+      background-color: var(--noel-red);
+    }
+
+    .dot2 {
+      background-color: var(--noel-pine);
+    }
+
+    .dot3 {
+      background-color: var(--noel-gold);
+    }
+  }
+
+  // ----------------------------
+  // Pages spéciales (login, mot de passe oublié, choix département)
+  // ----------------------------
+  &.min-h-fullscreen {
+    .card {
+      border-top: 3px solid var(--noel-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--noel-gold-soft);
+    }
+
+    .header-special {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--noel-pine) 0%, var(--noel-red) 100%) !important;
+      border-bottom: 2px solid var(--noel-gold);
+
+      &::after {
+        content: "❄  ✦  ❄";
+        position: absolute;
+        top: 6px;
+        right: 12px;
+        font-size: 13px;
+        letter-spacing: 4px;
+        color: rgba(255, 255, 255, 0.45);
+        pointer-events: none;
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--noel-pine);
+      border-color: var(--noel-pine);
+      color: #fff;
+
+      &:hover,
+      &:focus {
+        background-color: var(--noel-red);
+        border-color: var(--noel-red);
+      }
+    }
+  }
+}
+
+@keyframes noel-snowfall {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 280px;
+  }
+}
+
+@keyframes noel-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.noel-disabled) body.theme-noel::after {
+    display: none;
+  }
+
+  html:not(.noel-disabled) body.theme-noel .topbar::after {
+    animation: none;
+  }
+}
+
+@media print {
+  html:not(.noel-disabled) body.theme-noel::after,
+  html:not(.noel-disabled) body.theme-noel .topbar::after,
+  html:not(.noel-disabled) body.theme-noel .sidebar::after,
+  html:not(.noel-disabled) body.theme-noel .sidebar .sidebar-header::after,
+  html:not(.noel-disabled) body.theme-noel #header-title::after {
+    display: none !important;
+  }
+}
