@@ -38,10 +38,10 @@
         },
         "@symfony/ux-live-component": {
             "live": {
-                "enabled": true,
+                "enabled": false,
                 "fetch": "eager",
                 "autoimport": {
-                    "@symfony/ux-live-component/dist/live.min.css": true
+                    "@symfony/ux-live-component/dist/live.min.css": false
                 }
             }
         }

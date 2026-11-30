@@ -2,7 +2,7 @@
 // @file /Users/davidannebicque/Sites/intranetV3/assets/js/app.js
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 26/11/2026 12:36
+// @lastUpdate 30/11/2026 11:27
 import '@fortawesome/fontawesome-pro/scss/fontawesome.scss'
 import '@fortawesome/fontawesome-pro/scss/brands.scss'
 import '@fortawesome/fontawesome-pro/scss/solid.scss'
@@ -43,6 +43,7 @@ window.addEventListener('load', () => { // le dom est chargé
   const menuDarkTheme = document.getElementById('darkMode')
 
   // toast
+  const toasts = JSON.parse(document.body.dataset.toasts || '[]')
   toasts.forEach((toast) => {
     addCallout(toast.text, toast.type)
   })

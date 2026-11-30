@@ -6,8 +6,7 @@
           title="Messagerie Intranet"
           data-bs-toggle="dropdown"><i class="{{ iconMessage }}"></i></span>
     <div class="dropdown-menu dropdown-menu-right">
-        <div class="media-list media-list-divided media-list-hover media-list-xs scrollable"
-             style="height: 290px">
+        <div class="media-list media-list-divided media-list-hover media-list-xs scrollable messages-scrollable">
             {% for message in messages %}
                 <a class="media row {% if message.etat == 'U' %}media-new{% endif %}"
                    href="{{ path('application_index',{onglet:'messagerie', param:message.message

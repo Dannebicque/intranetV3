@@ -2,9 +2,11 @@
 // @file /Users/davidannebicque/Sites/intranetV3/assets/bootstrap.js
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 26/11/2026 12:36
+// @lastUpdate 30/11/2026 11:27
 
 import {startStimulusApp} from '@symfony/stimulus-bridge'
+import LiveController from '@symfony/ux-live-component'
+import '@symfony/ux-live-component/dist/live.min.css'
 import Clipboard from 'stimulus-clipboard'
 
 // Registers Stimulus controllers from controllers.json and in the controllers/ directory
@@ -15,3 +17,4 @@ export const app = startStimulusApp(require.context(
 ))
 
 app.register('clipboard', Clipboard)
+app.register('live', LiveController)

@@ -1,8 +1,8 @@
-// Copyright (c) 2024. | David Annebicque | IUT de Troyes  - All Rights Reserved
+// Copyright (c) 2026. | David Annebicque | IUT de Troyes  - All Rights Reserved
 // @file /Users/davidannebicque/Sites/intranetV3/assets/css/theme.scss
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 01/12/2024 10:52
+// @lastUpdate 30/11/2026 11:27
 /* @file /Users/davidannebicque/htdocs/intranetV3/assets/css/theme.css */
 /* @author davidannebicque */
 /* @project intranetV3 */
@@ -9968,6 +9968,8 @@ label.require::after, label.required::after {
     left: 0;
     right: 0;
     bottom: 0;
+    width: 100%;
+    height: 100%;
     background-color: rgba(255, 255, 255, 0.985);
     z-index: 1050;
     padding: 50px 5%;

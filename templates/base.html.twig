@@ -41,9 +41,6 @@
     <script src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
     <script src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
     {% block javascripts %}
-        <script>
-          let toasts = {{ app.flashes('toast')|json_encode|raw }};
-        </script>
         {{ encore_entry_script_tags('app') }}
     {% endblock %}
     <script data-provide="sweetalert"></script>
@@ -54,6 +51,7 @@
 
 <body class="{{ settings('CODE_IUT') }} {% block body %}{% endblock %}"
         {% block body_complement %}{% endblock %}
+      data-toasts="{{ app.flashes('toast')|json_encode|e('html_attr') }}"
         {{ stimulus_controller('global') }}
 >
 {% block full_body %}
