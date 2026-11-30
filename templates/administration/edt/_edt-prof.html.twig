@@ -9,12 +9,10 @@
                     {{ include('edt/_header_edt2.html.twig', {calendrier: edt}) }}
 
                     {% for ligne in 0..24 %}
-                        <h2 class="time-slot" style="grid-row: time-{{ tabHeures[ligne][0] }};">{{ tabHeures[ligne][1] }}</h2>
+                        <h2 class="time-slot edt-time-{{ tabHeures[ligne][0] }}">{{ tabHeures[ligne][1] }}</h2>
                         {% for j in 1..5 %}
                             {% if edt.planning[j][ligne] is defined %}
-                                <div class="session {{ edt.planning[j][ligne].classCss }}" style="grid-column: track-{{ j }}; grid-row:
-                                        time-{{ edt
-                                .planning[j][ligne].gridStart }} / time-{{ edt.planning[j][ligne].gridEnd }};">
+                                <div class="session {{ edt.planning[j][ligne].classCss }} edt-track-{{ j }} edt-row-start-{{ edt.planning[j][ligne].gridStart }} edt-row-end-{{ edt.planning[j][ligne].gridEnd }}">
                                     <div class="session-body">
                                         <span class="session-title">{{ edt.planning[j][ligne].matiere|raw }}</span>
                                         <span class="session-time">{{ edt.planning[j][ligne].heureDebut|format_time('short') }} - {{ edt

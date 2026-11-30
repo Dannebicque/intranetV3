@@ -3,23 +3,23 @@
         <div class="jour{{ i }}{{ j }} {% if 'now'|date('N') != i %}col-edt-hide{% endif %}"></div>
     {% endfor %}
 {% endfor %}
-<span class="track-slot col-edt-header jour {% if 'now'|date('N') != 1 %}col-edt-hide{% endif %}"
-      aria-hidden="true" style="grid-column: track-1; grid-row: tracks;">
+<span class="track-slot col-edt-header jour edt-track-1 edt-tracks {% if 'now'|date('N') != 1 %}col-edt-hide{% endif %}"
+      aria-hidden="true">
         Lundi {{ calendrier.tabJour.lundi|date('d/m') }}
     </span>
-<span class="track-slot col-edt-header jour {% if 'now'|date('N') != 2 %}col-edt-hide{% endif %}"
-      aria-hidden="true" style="grid-column: track-2; grid-row: tracks;">
+<span class="track-slot col-edt-header jour edt-track-2 edt-tracks {% if 'now'|date('N') != 2 %}col-edt-hide{% endif %}"
+      aria-hidden="true">
         Mardi {{ calendrier.tabJour.mardi|date('d/m') }}
     </span>
-<span class="track-slot col-edt-header jour {% if 'now'|date('N') != 3 %}col-edt-hide{% endif %}"
-      aria-hidden="true" style="grid-column: track-3; grid-row: tracks;">
+<span class="track-slot col-edt-header jour edt-track-3 edt-tracks {% if 'now'|date('N') != 3 %}col-edt-hide{% endif %}"
+      aria-hidden="true">
         Mercredi {{ calendrier.tabJour.mercredi|date('d/m') }}
     </span>
-<span class="track-slot col-edt-header jour {% if 'now'|date('N') != 4 %}col-edt-hide{% endif %}"
-      aria-hidden="true" style="grid-column: track-4; grid-row: tracks;">
+<span class="track-slot col-edt-header jour edt-track-4 edt-tracks {% if 'now'|date('N') != 4 %}col-edt-hide{% endif %}"
+      aria-hidden="true">
         Jeudi {{ calendrier.tabJour.jeudi|date('d/m') }}
     </span>
-<span class="track-slot col-edt-header jour {% if 'now'|date('N') != 5 %}col-edt-hide{% endif %}"
-      aria-hidden="true" style="grid-column: track-5; grid-row: tracks;">
+<span class="track-slot col-edt-header jour edt-track-5 edt-tracks {% if 'now'|date('N') != 5 %}col-edt-hide{% endif %}"
+      aria-hidden="true">
         Vendredi {{ calendrier.tabJour.vendredi|date('d/m') }}
     </span>

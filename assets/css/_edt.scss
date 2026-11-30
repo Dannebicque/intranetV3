@@ -1,8 +1,8 @@
-// Copyright (c) 2024. | David Annebicque | IUT de Troyes  - All Rights Reserved
+// Copyright (c) 2026. | David Annebicque | IUT de Troyes  - All Rights Reserved
 // @file /Users/davidannebicque/Sites/intranetV3/assets/css/_edt.scss
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 19/04/2024 17:57
+// @lastUpdate 30/11/2026 11:49
 
 //.semestre_borne {
 //  max-height: 80vh;
@@ -298,3 +298,28 @@
   text-align: center;
 }
 
+.edt-tracks {
+  grid-row: tracks;
+}
+
+@for $t from 1 through 8 {
+  .edt-track-#{$t} {
+    grid-column: track-#{$t};
+  }
+}
+
+$edt-heures: "0800", "0830", "0900", "0930", "1000", "1030", "1100", "1130", "1200", "1230", "1300", "1330", "1400", "1430", "1500", "1530", "1600", "1630", "1700", "1730", "1800", "1830", "1900", "1930", "2000";
+
+@each $h in $edt-heures {
+  .edt-time-#{$h} {
+    grid-row: time-#{$h};
+  }
+
+  .edt-row-start-#{$h} {
+    grid-row-start: time-#{$h};
+  }
+
+  .edt-row-end-#{$h} {
+    grid-row-end: time-#{$h};
+  }
+}
