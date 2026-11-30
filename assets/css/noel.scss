@@ -2,7 +2,7 @@
 // @file /Users/davidannebicque/Sites/intranetV3/assets/css/noel.scss
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 30/11/2026 16:46
+// @lastUpdate 30/11/2026 16:50
 
 html:not(.noel-disabled) body.theme-noel {
   --noel-pine: #164e33;
@@ -162,6 +162,82 @@ html:not(.noel-disabled) body.theme-noel {
   }
 
   // ----------------------------
+  // Boutons primary enneigés
+  // ----------------------------
+  .btn-primary {
+    position: relative;
+    overflow: visible;
+    background: linear-gradient(180deg, #1b5e3f 0%, var(--noel-pine) 100%);
+    border-color: var(--noel-pine-dark);
+    color: #fff;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 4px;
+      right: 4px;
+      height: 8px;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0,4 C12,0 24,7 38,3 C52,0 64,6 80,2.5 C95,0 108,6 120,3 L120,8 C106,9.5 92,6 78,8.5 C64,10 48,6.5 34,8.5 C20,10 8,6.5 0,8 Z' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='0.6'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.18));
+    }
+
+    &.btn-sm::before,
+    &.btn-xs::before {
+      top: -3px;
+      left: 3px;
+      right: 3px;
+      height: 6px;
+    }
+
+    &.btn-round::before {
+      left: 10px;
+      right: 10px;
+    }
+
+    &.btn-float {
+      border: 2px solid var(--noel-gold);
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &:hover {
+      background: linear-gradient(180deg, #c92a34 0%, var(--noel-red) 100%);
+      border-color: #8f1a22;
+      color: #fff;
+    }
+
+    &:focus,
+    &.focus {
+      background: linear-gradient(180deg, #1b5e3f 0%, var(--noel-pine) 100%);
+      border-color: var(--noel-gold);
+      color: #fff;
+      box-shadow: 0 0 0 0.2rem var(--noel-gold-soft);
+    }
+
+    &:not([disabled]):not(.disabled):active,
+    &:not([disabled]):not(.disabled).active,
+    .show > &.dropdown-toggle {
+      background: linear-gradient(180deg, #9f1f27 0%, var(--noel-red) 100%);
+      border-color: #8f1a22;
+      color: #fff;
+    }
+
+    &:disabled,
+    &.disabled {
+      background: var(--noel-pine);
+      border-color: var(--noel-pine-dark);
+      color: #fff;
+      opacity: 0.55;
+    }
+  }
+
+  // ----------------------------
   // Pages spéciales (login, mot de passe oublié, choix département)
   // ----------------------------
   &.min-h-fullscreen {
@@ -185,18 +261,6 @@ html:not(.noel-disabled) body.theme-noel {
         letter-spacing: 4px;
         color: rgba(255, 255, 255, 0.45);
         pointer-events: none;
-      }
-    }
-
-    .btn-primary {
-      background-color: var(--noel-pine);
-      border-color: var(--noel-pine);
-      color: #fff;
-
-      &:hover,
-      &:focus {
-        background-color: var(--noel-red);
-        border-color: var(--noel-red);
       }
     }
   }
@@ -236,7 +300,8 @@ html:not(.noel-disabled) body.theme-noel {
   html:not(.noel-disabled) body.theme-noel .topbar::after,
   html:not(.noel-disabled) body.theme-noel .sidebar::after,
   html:not(.noel-disabled) body.theme-noel .sidebar .sidebar-header::after,
-  html:not(.noel-disabled) body.theme-noel #header-title::after {
+  html:not(.noel-disabled) body.theme-noel #header-title::after,
+  html:not(.noel-disabled) body.theme-noel .btn-primary::before {
     display: none !important;
   }
 }
