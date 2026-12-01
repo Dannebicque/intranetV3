@@ -17,6 +17,7 @@
             l' {{ settings('NOM_IUT') }}" class="img-fluid" style="height: 100px">
         </div>
         <h1 class="text-uppercase text-center fs-20">{{ 'security.login.connexion'|trans }}</h1>
+        {{ include('composants/_noel_message.html.twig', { variant: 'login' }) }}
         <br>
         {% if message %}
             <twig:Alert type="danger">

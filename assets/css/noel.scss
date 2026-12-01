@@ -2,7 +2,14 @@
 // @file /Users/davidannebicque/Sites/intranetV3/assets/css/noel.scss
 // @author davidannebicque
 // @project intranetV3
-// @lastUpdate 30/11/2026 16:50
+// @lastUpdate 01/12/2026 06:35
+
+html.noel-disabled {
+  .noel-badge,
+  .noel-login-greeting {
+    display: none !important;
+  }
+}
 
 html:not(.noel-disabled) body.theme-noel {
   --noel-pine: #164e33;
@@ -54,6 +61,24 @@ html:not(.noel-disabled) body.theme-noel {
   .sidebar {
     background: linear-gradient(180deg, var(--noel-pine) 0%, var(--noel-pine-dark) 100%);
 
+    .sidebar-header {
+      position: relative;
+      border-bottom: 2px solid var(--noel-gold);
+    }
+
+    .menu-item.active > .menu-link,
+    .menu-item:hover > .menu-link {
+      background-color: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 3px 0 0 var(--noel-gold);
+    }
+
+    .menu-item.active > .menu-link i {
+      color: var(--noel-gold);
+    }
+  }
+
+  // Motifs sapin & houx uniquement jusqu'au 26 décembre
+  &.theme-noel-festive .sidebar {
     &::after {
       content: "";
       position: absolute;
@@ -69,37 +94,22 @@ html:not(.noel-disabled) body.theme-noel {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpolygon points='50,8 22,46 78,46' fill='%23ffffff'/%3E%3Cpolygon points='50,26 14,68 86,68' fill='%23ffffff'/%3E%3Crect x='44' y='68' width='12' height='16' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='6' r='3' fill='%23e5b94c'/%3E%3C/svg%3E");
     }
 
-    .sidebar-header {
-      position: relative;
-      border-bottom: 2px solid var(--noel-gold);
-
-      &::after {
-        content: "";
-        position: absolute;
-        top: 5px;
-        right: 6px;
-        width: 18px;
-        height: 18px;
-        pointer-events: none;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13 C8 11 5 7 7 4 C10 5 12 8 12 12 Z' fill='%23164e33'/%3E%3Cpath d='M12 13 C16 11 19 7 17 4 C14 5 12 8 12 12 Z' fill='%231e6b46'/%3E%3Ccircle cx='12' cy='13' r='2.3' fill='%23b4232c'/%3E%3Ccircle cx='9.6' cy='14.8' r='2' fill='%23d62839'/%3E%3Ccircle cx='14.4' cy='14.8' r='2' fill='%23b4232c'/%3E%3C/svg%3E");
-      }
-    }
-
-    .menu-item.active > .menu-link,
-    .menu-item:hover > .menu-link {
-      background-color: rgba(255, 255, 255, 0.08);
-      box-shadow: inset 3px 0 0 var(--noel-gold);
-    }
-
-    .menu-item.active > .menu-link i {
-      color: var(--noel-gold);
+    .sidebar-header::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13 C8 11 5 7 7 4 C10 5 12 8 12 12 Z' fill='%23164e33'/%3E%3Cpath d='M12 13 C16 11 19 7 17 4 C14 5 12 8 12 12 Z' fill='%231e6b46'/%3E%3Ccircle cx='12' cy='13' r='2.3' fill='%23b4232c'/%3E%3Ccircle cx='9.6' cy='14.8' r='2' fill='%23d62839'/%3E%3Ccircle cx='14.4' cy='14.8' r='2' fill='%23b4232c'/%3E%3C/svg%3E");
     }
   }
 
   // ----------------------------
-  // Topbar & fine guirlande
+  // Topbar, avatar, notifications & fine guirlande
   // ----------------------------
   .topbar {
     border-bottom: 2px solid var(--noel-gold);
@@ -120,8 +130,22 @@ html:not(.noel-disabled) body.theme-noel {
     }
   }
 
+  .topbar-btn-avatar {
+    .avatar,
+    .avatar-circle-sm {
+      box-shadow: 0 0 0 2px var(--noel-gold);
+      border-radius: 50%;
+    }
+  }
+
+  .topbar-btns .topbar-btn.has-new i::after {
+    background-color: var(--noel-red);
+    box-shadow: 0 0 0 2px rgba(212, 164, 55, 0.55);
+    animation: noel-pulse 2.2s ease-in-out infinite;
+  }
+
   // ----------------------------
-  // En-tête, cartes et footer
+  // En-tête, cartes, quickview & footer
   // ----------------------------
   .main-container > .header {
     border-bottom: 1px solid var(--noel-gold-soft);
@@ -140,8 +164,95 @@ html:not(.noel-disabled) body.theme-noel {
     border-top: 2px solid var(--noel-gold-soft);
   }
 
+  .quickview-header {
+    border-bottom: 2px solid var(--noel-gold);
+  }
+
+  .quickview-footer {
+    border-top: 1px solid var(--noel-gold-soft);
+  }
+
   .site-footer {
     border-top: 1px solid var(--noel-gold-soft);
+  }
+
+  .noel-badge {
+    display: inline-block;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--noel-pine);
+    background-color: var(--noel-gold-soft);
+    border: 1px solid var(--noel-gold);
+    vertical-align: middle;
+  }
+
+  &.dark-theme .noel-badge {
+    color: #fff;
+  }
+
+  // ----------------------------
+  // Tableaux, onglets, pagination, timeline & barres de progression
+  // ----------------------------
+  table {
+    border-color: var(--noel-pine);
+  }
+
+  thead:not(.thead-default) {
+    background: linear-gradient(180deg, #1b5e3f 0%, var(--noel-pine) 100%);
+    color: #fff;
+
+    th {
+      border-bottom: 2px solid var(--noel-gold);
+    }
+  }
+
+  th.th_titre {
+    background: linear-gradient(180deg, #1b5e3f 0%, var(--noel-pine) 100%);
+    color: #fff;
+    border-bottom: 2px solid var(--noel-gold);
+  }
+
+  .nav-tabs .nav-link:hover,
+  .nav-tabs .nav-link.active,
+  .nav-tabs .nav-link.active:focus,
+  .nav-tabs .nav-link.active:hover {
+    background-color: var(--noel-pine);
+    border-color: var(--noel-gold);
+    color: #fff;
+  }
+
+  .page-item.active .page-link,
+  .page-item.active .page-link:focus,
+  .page-item.active .page-link:hover,
+  .pagination-primary .page-item.active .page-link,
+  .pagination-primary .page-item.active .page-link:focus,
+  .pagination-primary .page-item.active .page-link:hover {
+    background-color: var(--noel-pine);
+    border-color: var(--noel-pine-dark);
+    color: #fff;
+    box-shadow: inset 0 -2px 0 var(--noel-gold);
+  }
+
+  .timeline-point-primary::before {
+    background-color: var(--noel-red);
+  }
+
+  .timeline-point-primary .badge-ring.bg-primary {
+    background-color: var(--noel-pine) !important;
+    border-color: var(--noel-gold) !important;
+  }
+
+  .progress-bar {
+    background-color: var(--noel-red);
+    background-image: repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.24) 0,
+            rgba(255, 255, 255, 0.24) 6px,
+            transparent 6px,
+            transparent 12px
+    );
   }
 
   // ----------------------------
@@ -241,9 +352,15 @@ html:not(.noel-disabled) body.theme-noel {
   // Pages spéciales (login, mot de passe oublié, choix département)
   // ----------------------------
   &.min-h-fullscreen {
+    &[data-overlay="7"]::before {
+      background: linear-gradient(135deg, #0b2419 0%, #10253f 55%, #2a1217 100%);
+    }
+
     .card {
       border-top: 3px solid var(--noel-gold);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--noel-gold-soft);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35),
+      0 0 0 1px var(--noel-gold-soft),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
     .header-special {
@@ -261,6 +378,21 @@ html:not(.noel-disabled) body.theme-noel {
         letter-spacing: 4px;
         color: rgba(255, 255, 255, 0.45);
         pointer-events: none;
+      }
+    }
+
+    .noel-login-greeting {
+      margin-top: 0.35rem;
+
+      span {
+        display: inline-block;
+        padding: 0.2rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--noel-pine);
+        background-color: var(--noel-gold-soft);
+        border: 1px solid var(--noel-gold);
       }
     }
   }
@@ -285,12 +417,25 @@ html:not(.noel-disabled) body.theme-noel {
   }
 }
 
+@keyframes noel-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not(.noel-disabled) body.theme-noel::after {
     display: none;
   }
 
-  html:not(.noel-disabled) body.theme-noel .topbar::after {
+  html:not(.noel-disabled) body.theme-noel .topbar::after,
+  html:not(.noel-disabled) body.theme-noel .topbar-btns .topbar-btn.has-new i::after {
     animation: none;
   }
 }
@@ -301,7 +446,9 @@ html:not(.noel-disabled) body.theme-noel {
   html:not(.noel-disabled) body.theme-noel .sidebar::after,
   html:not(.noel-disabled) body.theme-noel .sidebar .sidebar-header::after,
   html:not(.noel-disabled) body.theme-noel #header-title::after,
-  html:not(.noel-disabled) body.theme-noel .btn-primary::before {
+  html:not(.noel-disabled) body.theme-noel .btn-primary::before,
+  .noel-badge,
+  .noel-login-greeting {
     display: none !important;
   }
 }

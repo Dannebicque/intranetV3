@@ -2,7 +2,9 @@
 <html lang="fr">
 <head>
     {% set _christmas_flag %}{% block christmas_enabled %}1{% endblock %}{% endset %}
-    {% set is_christmas_period = 'now'|date('md') >= '1130' or 'now'|date('md') <= '0105' %}
+    {% set current_md = 'now'|date('md') %}
+    {% set is_christmas_period = current_md >= '1130' or current_md <= '0105' %}
+    {% set is_christmas_festive = current_md >= '1130' and current_md <= '1226' %}
     {% set christmas_enabled = is_christmas_period and (_christmas_flag|trim == '1') %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -60,7 +62,7 @@
     </noscript>
 </head>
 
-<body class="{{ settings('CODE_IUT') }}{% if christmas_enabled %} theme-noel{% endif %} {% block body %}{% endblock %}"
+<body class="{{ settings('CODE_IUT') }}{% if christmas_enabled %} theme-noel{% if is_christmas_festive %} theme-noel-festive{% endif %}{% endif %} {% block body %}{% endblock %}"
         {% block body_complement %}{% endblock %}
       data-toasts="{{ app.flashes('toast')|json_encode|e('html_attr') }}"
         {{ stimulus_controller('global') }}
@@ -380,7 +382,11 @@
                     <p class="text-md-left">Copyright © 2018-{{ 'now'|date('Y') }}
                         <a href="https://www.davidannebicque.fr" target="_blank">@DavidAnnebicque</a> | <a
                                 href="https://cyndelherolt.fr/" target="_blank">@CyndelHerolt</a>. All rights
-                        reserved | Version {{ version.version }}</p>
+                        reserved | Version {{ version.version }}
+                        {% if christmas_enabled %}
+                            {{ include('composants/_noel_message.html.twig', { variant: 'footer' }) }}
+                        {% endif %}
+                    </p>
                 </div>
 
                 <div class="col-md-6">

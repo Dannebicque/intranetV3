@@ -1,0 +1,32 @@
+{% set noel_md = 'now'|date('md') %}
+{% if noel_md >= '1130' or noel_md <= '0105' %}
+    {% set noel_month = 'now'|date('m') %}
+    {% set noel_day = 'now'|date('j') + 0 %}
+    {% if noel_md == '1130' %}
+        {% set noel_label = 'J-25 avant Noël' %}
+        {% set noel_greeting = 'À l’approche des fêtes de fin d’année' %}
+    {% elseif noel_month == '12' and noel_day < 24 %}
+        {% set noel_label = 'J-' ~ (25 - noel_day) ~ ' avant Noël' %}
+        {% set noel_greeting = 'Bonnes fêtes de fin d’année • ' ~ noel_label %}
+    {% elseif noel_md == '1224' %}
+        {% set noel_label = 'Réveillon de Noël' %}
+        {% set noel_greeting = 'Bon réveillon de Noël !' %}
+    {% elseif noel_md == '1225' %}
+        {% set noel_label = 'Joyeux Noël !' %}
+        {% set noel_greeting = 'Joyeux Noël !' %}
+    {% elseif noel_md >= '1226' and noel_md <= '1231' %}
+        {% set noel_label = 'Bonnes fêtes de fin d’année !' %}
+        {% set noel_greeting = noel_label %}
+    {% else %}
+        {% set noel_label = 'Meilleurs vœux ' ~ 'now'|date('Y') ~ ' !' %}
+        {% set noel_greeting = noel_label %}
+    {% endif %}
+
+    {% if variant|default('footer') == 'login' %}
+        <p class="noel-login-greeting text-center mb-3">
+            <span>❄ {{ noel_greeting }} ❄</span>
+        </p>
+    {% else %}
+        <span class="noel-badge ms-2">❄ {{ noel_label }}</span>
+    {% endif %}
+{% endif %}
