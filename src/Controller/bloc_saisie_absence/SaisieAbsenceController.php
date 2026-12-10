@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Controller/bloc_saisie_absence/SaisieAbsenceController.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 28/08/2026 11:28
+ * @lastUpdate 10/12/2026 09:22
  */
 
 namespace App\Controller\bloc_saisie_absence;
@@ -47,9 +47,10 @@ class SaisieAbsenceController extends BaseController
                 (int) $semestre->getOrdreLmd()
             );
 
+            $typeCoursNormalise = preg_replace('/^PT/i', '', strtoupper((string)$event->type_cours));
             $groupes = null;
             foreach ($types as $tg) {
-                if (strtoupper($tg->getLibelle() ?? '') === strtoupper((string) $event->type_cours)) {
+                if (strtoupper($tg->getLibelle() ?? '') === $typeCoursNormalise) {
                     $groupes = $tg;
                     break;
                 }
@@ -58,7 +59,7 @@ class SaisieAbsenceController extends BaseController
             // Si non trouvé par libellé, essaie par enum `type` le cas échéant
             if (null === $groupes) {
                 foreach ($types as $tg) {
-                    if (null !== $tg->getType() && strtoupper($tg->getType()->value) === strtoupper((string) $event->type_cours)) {
+                    if (null !== $tg->getType() && strtoupper($tg->getType()->value) === $typeCoursNormalise) {
                         $groupes = $tg;
                         break;
                     }

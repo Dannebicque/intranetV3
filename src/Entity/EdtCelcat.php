@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Entity/EdtCelcat.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 05/11/2026 09:49
+ * @lastUpdate 10/12/2026 09:17
  */
 
 namespace App\Entity;
@@ -153,7 +153,7 @@ class EdtCelcat extends BaseEntity
     public function getType(): ?string
     {
         // garde-fou pour les anciennes valeurs : on retrouve le type dans le libellé du groupe (ex : "BUT MMI S5 TD AB - 2024")
-        if (!in_array($this->type, ['CM', 'TD', 'TP'], true)
+        if (!in_array($this->type, ['CM', 'TD', 'TP', 'PTCM', 'PTTD', 'PTTP'], true)
             && 1 === preg_match('/\b(CM|TD|TP)\b/i', (string)$this->libGroupe, $matches)) {
             return strtoupper($matches[1]);
         }
@@ -278,7 +278,11 @@ class EdtCelcat extends BaseEntity
 
     public function getDisplayIcal(): string
     {
-        return $this->getLibModule().' '.$this->getLibGroupe();
+        if (str_starts_with(strtoupper((string)$this->getType()), 'PT')) {
+            return $this->getLibModule() . ' (PTUT) ' . $this->getLibGroupe();
+        }
+
+        return $this->getLibModule() . ' ' . $this->getLibGroupe();
     }
 
     public function getLibModule(): ?string

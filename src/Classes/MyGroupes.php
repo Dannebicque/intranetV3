@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Classes/MyGroupes.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 30/08/2026 09:17
+ * @lastUpdate 10/12/2026 09:17
  */
 
 /*
@@ -64,10 +64,12 @@ class MyGroupes
     {
         $this->typeGroupes = $this->typeGroupeRepository->findByDiplomeAndOrdreSemestre($diplome, $ordreSemestre);
 
+        $defautNormalise = null !== $defaut ? preg_replace('/^PT/i', '', mb_strtoupper($defaut)) : null;
+
         foreach ($this->typeGroupes as $tg) {
             if (null === $defaut && true === $tg->getDefaut()) {
                 $this->groupedefaut = $tg;
-            } elseif (null !== $defaut && mb_strtoupper($tg->getLibelle()) === mb_strtoupper($defaut)) {
+            } elseif (null !== $defautNormalise && (mb_strtoupper((string)$tg->getLibelle()) === $defautNormalise || mb_strtoupper((string)$tg->getType()?->value) === $defautNormalise)) {
                 $this->groupedefaut = $tg;
             }
         }

@@ -109,7 +109,7 @@
                                     {% else %}
                                         {% set large = largeur[caseData.type_cours] %}
                                     {% endif %}
-                                    <div class="session {{ caseData.type_cours|lower }} {{ zone.data.semestre.libelle|lower|slice(0, 2) }}"
+                                    <div class="session {{ caseData.type_cours|lower|replace({'ptcm': 'cm', 'pttd': 'td', 'pttp': 'tp'}) }} {{ zone.data.semestre.libelle|lower|slice(0, 2) }}"
                                          style="grid-area:
                                          {{ tabHeuresReversed[caseData.gridStart] + 2 }} /
                                          {{ j+1 }} /

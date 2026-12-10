@@ -100,6 +100,7 @@
                 <div class="form-group">
                     <label for="absence-groupe">{{ 'groupe'|trans }}</label>
                     <div class="row">
+                        {% set eventType = event != null ? event.type_cours|upper|replace({'PTCM': 'CM', 'PTTD': 'TD', 'PTTP': 'TP'}) : '' %}
                         {% if typeGroupes is defined %}
                             {% for typeGroupe in typeGroupes %}
                                 <div class="col-sm-2 d-grid d-block">
@@ -107,8 +108,7 @@
                                             {{ stimulus_action('absences', 'absChangeTypeGroupe', 'click', {
                                                 typegroupe: typeGroupe.id
                                             }) }}
-                                            class="btn {% if event != null and event.type_cours|upper ==
-                                                typeGroupe.libelle|upper %}btn-primary{% endif %} absChangeTypeGroupe">{{ typeGroupe.libelle }}
+                                            class="btn {% if event != null and (eventType == typeGroupe.libelle|upper or (typeGroupe.type is not null and eventType == typeGroupe.type.value|upper)) %}btn-primary{% endif %} absChangeTypeGroupe">{{ typeGroupe.libelle }}
                                     </button>
                                 </div>
                             {% else %}
@@ -141,8 +141,7 @@
                                             {{ stimulus_action('absences', 'absChangeTypeGroupe', 'click', {
                                                 typegroupe: typeGroupe.id
                                             }) }}
-                                            class="btn {% if event != null and event.type_cours|upper ==
-                                                typeGroupe.libelle|upper %}btn-primary{% endif %} absChangeTypeGroupe">{{ typeGroupe.libelle }}
+                                            class="btn {% if event != null and (eventType == typeGroupe.libelle|upper or (typeGroupe.type is not null and eventType == typeGroupe.type.value|upper)) %}btn-primary{% endif %} absChangeTypeGroupe">{{ typeGroupe.libelle }}
                                     </button>
                                 </div>
 

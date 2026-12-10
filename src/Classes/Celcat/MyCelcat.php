@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Classes/Celcat/MyCelcat.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 05/11/2026 09:43
+ * @lastUpdate 10/12/2026 09:17
  */
 
 namespace App\Classes\Celcat;
@@ -185,7 +185,7 @@ class MyCelcat
                         //compare les dates de mise à jour
                         foreach ($row as $r) {
                             if (array_key_exists($r->getUniqueId(), $intranetIndex[$id])) {
-                                if ($r->getUpdateEvent()->greaterThan($intranetIndex[$id][$r->getUniqueId()]->getUpdateEvent()) || $intranetIndex[$id][$r->getUniqueId()]->getGroupe() === null || $intranetIndex[$id][$r->getUniqueId()]->getIdMatiere() === null || $intranetIndex[$id][$r->getUniqueId()]->getPersonnel() === null) {
+                                if ($r->getUpdateEvent()->greaterThan($intranetIndex[$id][$r->getUniqueId()]->getUpdateEvent()) || $intranetIndex[$id][$r->getUniqueId()]->getGroupe() === null || $intranetIndex[$id][$r->getUniqueId()]->getIdMatiere() === null || $intranetIndex[$id][$r->getUniqueId()]->getPersonnel() === null || $intranetIndex[$id][$r->getUniqueId()]->getType() !== $r->getType()) {
                                     $this->updateEvent($intranetIndex[$id][$r->getUniqueId()], $r);
                                 }
                             } else {
@@ -401,18 +401,11 @@ class MyCelcat
                     $event->setCodeModule($eventId);
                     $event->setLibModule(odbc_result($resultCelcat, 6) . ' ' . $notes);
 
-                    $typeGroupe = $this->tGroupes[$codeGroupe]?->getTypeGroupe()?->getType();
-                    $event->setType(is_string($typeGroupe?->value) ? $typeGroupe->value : 'CM');
+                    $event->setType($this->resolveTypeEvent($type, $codeGroupe, $event->getLibGroupe(), true));
                 } else {
                     $event->setCodeModule($codeModule);
                     $event->setLibModule($libModule);
-                    $typeEvent = strtoupper(trim(utf8_encode($type)));
-                    if (!in_array($typeEvent, ['CM', 'TD', 'TP'], true)
-                        && 1 === preg_match('/\b(CM|TD|TP)\b/i', (string)$event->getLibGroupe(), $matches)) {
-                        // ex : "BUT MMI S5 TD AB - 2024"
-                        $typeEvent = strtoupper($matches[1]);
-                    }
-                    $event->setType($typeEvent);
+                    $event->setType($this->resolveTypeEvent($type, $codeGroupe, $event->getLibGroupe(), false));
                 }
 
                 if (array_key_exists($event->getCodeModule(), $this->tMatieres)) {
@@ -446,5 +439,39 @@ class MyCelcat
         }
 
         return $tEvents;
+    }
+
+    private function resolveTypeEvent(string $type, ?string $codeGroupe, ?string $libGroupe, bool $isNonCours): string
+    {
+        $typeEvent = strtoupper(trim(utf8_encode($type)));
+        $typeGroupeValue = null !== $codeGroupe && array_key_exists($codeGroupe, $this->tGroupes)
+            ? $this->tGroupes[$codeGroupe]->getTypeGroupe()?->getType()?->value
+            : null;
+        $typeGroupeValue = is_string($typeGroupeValue) ? strtoupper(trim($typeGroupeValue)) : '';
+
+        if ('PROJET' === $typeEvent) {
+            $baseType = in_array($typeGroupeValue, ['CM', 'TD', 'TP'], true) ? $typeGroupeValue : null;
+            if (null === $baseType && 1 === preg_match('/\b(CM|TD|TP)\b/i', (string)$libGroupe, $matches)) {
+                $baseType = strtoupper($matches[1]);
+            }
+
+            return 'PT' . ($baseType ?? 'CM');
+        }
+
+        if ($isNonCours) {
+            return in_array($typeGroupeValue, ['CM', 'TD', 'TP'], true) ? $typeGroupeValue : 'CM';
+        }
+
+        if (!in_array($typeEvent, ['CM', 'TD', 'TP'], true)) {
+            if (in_array($typeGroupeValue, ['CM', 'TD', 'TP'], true)) {
+                return $typeGroupeValue;
+            }
+            if (1 === preg_match('/\b(CM|TD|TP)\b/i', (string)$libGroupe, $matches)) {
+                // ex : "BUT MMI S5 TD AB - 2024"
+                return strtoupper($matches[1]);
+            }
+        }
+
+        return $typeEvent;
     }
 }

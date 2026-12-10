@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Classes/Edt/MyEdtCelcat.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 23/09/2026 12:04
+ * @lastUpdate 10/12/2026 09:22
  */
 
 /*
@@ -130,10 +130,11 @@ class MyEdtCelcat extends BaseEdt
                 $tab[$jour][$dbtEdt][$groupe]['couleur'] = $this->getCouleur($p);
                 $tab[$jour][$dbtEdt][$groupe]['couleurTexte'] = $this->annee->getCouleurTexte(); // todo: le code est dans le semestre...
 
-                $tab[$jour][$dbtEdt][$groupe]['largeur'] = match ($p->getType()) {
-                    'CM', 'cm' => $this->semestre->getNbgroupeTPEDT(),
-                    'TP', 'tp' => 1,
-                    'TD', 'td' => 2,
+                $tab[$jour][$dbtEdt][$groupe]['largeur'] = match (strtoupper((string)$p->getType())) {
+                    'CM', 'PTCM' => $this->semestre->getNbgroupeTPEDT(),
+                    'TP', 'PTTP' => 1,
+                    'TD', 'PTTD' => 2,
+                    default => 1,
                 };
 
                 $groupefin = $groupe + $tab[$jour][$dbtEdt][$groupe]['largeur'];
@@ -144,7 +145,8 @@ class MyEdtCelcat extends BaseEdt
                     }
                 }
 
-                $tab[$jour][$dbtEdt][$groupe]['texte'] = $p->getLibModule().'<br />'.$p->getLibSalle().'<br />'.$p->getLibPersonnel().' |  '.$p->getType().' |  '.$p->getLibGroupe();
+                $isPtut = str_starts_with(strtoupper((string)$p->getType()), 'PT');
+                $tab[$jour][$dbtEdt][$groupe]['texte'] = $p->getLibModule() . ($isPtut ? ' (PTUT)' : '') . '<br />' . $p->getLibSalle() . '<br />' . $p->getLibPersonnel() . ' |  ' . $p->getType() . ' |  ' . $p->getLibGroupe();
             }
         }
 
@@ -159,6 +161,7 @@ class MyEdtCelcat extends BaseEdt
         /** @var EdtCelcat $p */
         foreach ($pl as $p) {
             // todo: passer en partie par le manager ?
+            $isPtut = str_starts_with(strtoupper((string)$p->getType()), 'PT');
             $evt = new EvenementEdt();
             $evt->source = EdtManager::EDT_CELCAT;
             $evt->id = $p->getId();
@@ -166,7 +169,7 @@ class MyEdtCelcat extends BaseEdt
             $evt->heureDebut = $p->getDebut();
             $evt->heureFin = $p->getFin();
             $evt->dateObjet = $p->getDateCours();
-            $evt->matiere = $p->getLibModule();
+            $evt->matiere = $p->getLibModule() . ($isPtut ? ' (PTUT)' : '');
             $evt->salle = $this->transformeSalle($p->getLibSalle());
             $evt->personnel = $p->getLibPersonnel();
             $evt->groupe = $p->getLibGroupe();

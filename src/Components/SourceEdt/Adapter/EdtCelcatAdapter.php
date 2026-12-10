@@ -4,7 +4,7 @@
  * @file /Users/davidannebicque/Sites/intranetV3/src/Components/SourceEdt/Adapter/EdtCelcatAdapter.php
  * @author davidannebicque
  * @project intranetV3
- * @lastUpdate 23/09/2026 12:04
+ * @lastUpdate 10/12/2026 09:17
  */
 
 namespace App\Components\SourceEdt\Adapter;
@@ -36,6 +36,7 @@ class EdtCelcatAdapter extends AbstractEdtAdapter implements EdtAdapterInterface
 
     public function singleNew(mixed $event): ?EvenementEdt
     {
+        $isPtut = str_starts_with(strtoupper((string)$event->getType()), 'PT');
         $evt = new EvenementEdt();
         $evt->texte = null;
         $evt->source = EdtManager::EDT_CELCAT;
@@ -44,7 +45,7 @@ class EdtCelcatAdapter extends AbstractEdtAdapter implements EdtAdapterInterface
         $evt->heureDebut = $event->getDebut();
         $evt->indexDebut = Constantes::TAB_HEURES_EDT_LIGNE_2[$event->getDebut()->roundMinute(10)->format('Hi')];
         $evt->heureFin = $event->getFin();
-        $evt->matiere = $event->getLibModule() ?? 'Inconnue';
+        $evt->matiere = ($event->getLibModule() ?? 'Inconnue') . ($isPtut ? ' (PTUT)' : '');
         $evt->typeIdMatiere = $event->getTypeIdMatiere();
         $evt->salle = $event->getLibSalle();
         $evt->personnel = $event->getLibPersonnel();
@@ -62,13 +63,15 @@ class EdtCelcatAdapter extends AbstractEdtAdapter implements EdtAdapterInterface
         $evt->personnelObjet = $event->getPersonnel();
         $evt->groupeObjet = $event->getGroupe();
         $evt->groupeId = $event->getGroupe()?->getId();
-        $evt->code_matiere = $this->typeMatiereManager->getMatiere($evt->getIdMatiere(), $evt->getTypeMatiere())->codeMatiere;
+        $matiere = $this->typeMatiereManager->getMatiere($evt->getIdMatiere(), $evt->getTypeMatiere());
+        $evt->code_matiere = ($matiere?->codeMatiere ?? '') . ($isPtut && null !== $matiere?->codeMatiere && '' !== $matiere->codeMatiere ? ' (PTUT)' : '');
 
         return $evt;
     }
 
     public function single(mixed $event, array $matieres, array $groupes): ?EvenementEdt
     {
+        $isPtut = str_starts_with(strtoupper((string)$event->getType()), 'PT');
         $evt = new EvenementEdt();
         $matiere = null;
         $event->texte = null;
@@ -80,13 +83,13 @@ class EdtCelcatAdapter extends AbstractEdtAdapter implements EdtAdapterInterface
         $key = $event->getDebut()->roundMinute(10)->format('Hi');
         $evt->indexDebut = array_key_exists($key, Constantes::TAB_HEURES_EDT_LIGNE_2) ? Constantes::TAB_HEURES_EDT_LIGNE_2[$key] : 0;
         $evt->heureFin = $event->getFin();
-        $evt->matiere = utf8_decode($event->getLibModule()) ?? 'Inconnue';
+        $evt->matiere = (utf8_decode($event->getLibModule()) ?? 'Inconnue') . ($isPtut ? ' (PTUT)' : '');
         $evt->typeIdMatiere = $event->getTypeIdMatiere();
 
         if (array_key_exists($evt->typeIdMatiere, $matieres)) {
             $matiere = $matieres[$evt->typeIdMatiere];
-            $evt->matiere = $matiere->display;
-            $evt->code_matiere = $matiere->codeMatiere;
+            $evt->matiere = $matiere->display . ($isPtut ? ' (PTUT)' : '');
+            $evt->code_matiere = $matiere->codeMatiere . ($isPtut ? ' (PTUT)' : '');
         }
 
         $evt->salle = $this->transformeSalle($event->getLibSalle());
@@ -142,9 +145,9 @@ class EdtCelcatAdapter extends AbstractEdtAdapter implements EdtAdapterInterface
 
     private function getLargeur(mixed $evt): int
     {
-        return match (trim($evt->type_cours)) {
-            'cm', 'CM' => $evt->semestre?->getNbgroupeTpEdt() ?? 1,
-            'TD', 'td' => 2,
+        return match (strtoupper(trim((string)$evt->type_cours))) {
+            'CM', 'PTCM' => $evt->semestre?->getNbgroupeTpEdt() ?? 1,
+            'TD', 'PTTD' => 2,
             default => 1,
         };
     }
